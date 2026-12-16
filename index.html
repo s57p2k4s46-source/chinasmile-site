@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChinaSmile — Государственная стоматология в г. Хэйхэ (Китай)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbf7f0;
+      --surface: #ffffff;
+      --surface-warm: #f4ece0;
+      --espresso: #2b1e16;
+      --ink: #241912;
+      --muted: #57483d;
+      --line: #e2d3bd;
+      --gold: #a87922;
+      --gold-dark: #7d5610;
+      --gold-soft: #f7ebd2;
+      --radius: 20px;
+      --shadow: 0 10px 26px rgba(43, 30, 22, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 19px; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+    .free-word {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--gold-dark);
+    }
+
+    /* Тонкий восточный штрих в углу карточки */
+    .cn-corner { position: relative; }
+    .cn-corner::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      pointer-events: none;
+      opacity: 0.18;
+      z-index: 2;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%238c6216' stroke-width='1.8'%3E%3Cpath d='M10 34c0-7 5-12 12-12 4 0 7 2 9 5 2-3 5-5 9-5 4 0 7 3 7 7H10z'/%3E%3Cpath d='M16 14h22M27 8v10'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: contain;
+    }
+
+    /* Единая иконка в коричнево-золотом стиле */
+    .ui-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--gold-soft);
+      border: 1px solid #e2c58b;
+      color: var(--gold-dark);
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .ui-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .row-with-icon {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Плавные анимации при пролистывании */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      transition-delay: var(--stagger-delay, 0ms);
+    }
+
+    .stagger-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover, .china-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(43, 30, 22, 0.1);
+    }
+
+    .card:hover .ui-icon, .china-card:hover .ui-icon {
+      transform: scale(1.06);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 247, 240, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--espresso);
+      font-weight: 800;
+      font-size: 1.22rem;
+    }
+
+    .tooth-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #3a281d, #241811);
+      border: 1.5px solid #c99a3c;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(43, 30, 22, 0.14);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--espresso);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-dark);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 54px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--espresso);
+      color: #fdf6e7;
+    }
+
+    .btn-primary:hover {
+      background: #3f2d21;
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--espresso);
+      border: 2px solid var(--line);
+    }
+
+    .btn-secondary:hover {
+      background: #ffffff;
+    }
+
+    /* Hero с фоновым видео во весь экран и мягким затемнением */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: clamp(540px, 76vh, 740px);
+      display: flex;
+      align-items: center;
+      padding: 56px 0 48px;
+      background: #241811;
+    }
+
+    .hero-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-dim-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(28, 19, 13, 0.68) 0%,
+        rgba(36, 24, 17, 0.78) 55%,
+        rgba(251, 247, 240, 0.96) 100%
+      );
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-content {
+      max-width: 780px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(247, 235, 210, 0.94);
+      color: var(--gold-dark);
+      border: 1px solid #e5cb96;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 6px 13px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.05rem, 3.8vw, 2.85rem);
+      line-height: 1.14;
+      font-weight: 800;
+      color: #fdf6e7;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero h1 span { color: #f6dfad; }
+
+    .hero-lead {
+      font-size: 1.02rem;
+      color: #f3e8d8;
+      margin-bottom: 24px;
+      max-width: 680px;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .key-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .fact-box {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .fact-box:hover {
+      transform: translateY(-2px);
+      border-color: #d4b475;
+    }
+
+    .fact-box strong {
+      display: block;
+      font-size: 1.16rem;
+      color: var(--espresso);
+      margin-bottom: 3px;
+    }
+
+    .fact-box span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: block;
+      line-height: 1.35;
+    }
+
+    /* Sections */
+    section { padding: 40px 0; }
+
+    .section-head {
+      max-width: 760px;
+      margin: 0 auto 22px;
+      text-align: center;
+    }
+
+    .step-label {
+      display: inline-block;
+      background: var(--espresso);
+      color: #f6dfad;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 9px;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.58rem, 2.8vw, 2.12rem);
+      line-height: 1.2;
+      font-weight: 800;
+      color: var(--espresso);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Prices Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--gold);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 15px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.95rem;
+      vertical-align: middle;
+    }
+
+    tbody tr {
+      transition: background 0.18s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(247, 235, 210, 0.35);
+    }
+
+    th {
+      background: var(--surface-warm);
+      color: var(--espresso);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .price-num {
+      font-weight: 800;
+      font-size: 1.06rem;
+      color: var(--espresso);
+      white-space: nowrap;
+    }
+
+    .price-free {
+      font-weight: 800;
+      font-size: 1.06rem;
+      color: var(--gold-dark);
+      white-space: nowrap;
+    }
+
+    /* Media Blocks */
+    .media-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--gold);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .video-stage {
+      background: #1f1610;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .video-stage video {
+      width: 100%;
+      max-height: 410px;
+      display: block;
+      background: #1f1610;
+    }
+
+    .video-missing {
+      display: none;
+      padding: 28px 18px;
+      text-align: center;
+      color: #f7ebd2;
+      background: #2b1e16;
+      font-size: 0.88rem;
+    }
+
+    .caption-panel {
+      background: var(--surface-warm);
+      border-radius: 15px;
+      padding: 16px 18px;
+      margin-top: 14px;
+    }
+
+    .caption-panel h3 {
+      font-size: 1.08rem;
+      color: var(--espresso);
+      margin-bottom: 4px;
+    }
+
+    .caption-panel p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .pager-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .two-col-media {
+      display: grid;
+      grid-template-columns: 1.28fr 0.72fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .photo-side {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .photo-side img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .photo-side h4 {
+      font-size: 0.98rem;
+      color: var(--espresso);
+      margin-bottom: 4px;
+    }
+
+    .photo-side p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Компактный блок «До и после» */
+    .ba-compact-box {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .ba-photo-frame {
+      background: var(--surface-warm);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .ba-photo-frame img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+      background: #ffffff;
+      transition: opacity 0.25s ease;
+    }
+
+    .ba-missing {
+      display: none;
+      padding: 24px 16px;
+      background: var(--bg);
+      border-radius: 10px;
+      color: var(--espresso);
+      font-size: 0.88rem;
+    }
+
+    /* Блок «О Китае» */
+    .china-box {
+      background: linear-gradient(145deg, #2d1f16, #3d2a1e);
+      color: #fdf6e7;
+      border: 1px solid #b5862c;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .china-box h3 {
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      line-height: 1.25;
+      color: #f7dfaa;
+      margin-bottom: 12px;
+    }
+
+    .china-box .lead-quote {
+      font-size: 1.04rem;
+      color: #f5ece0;
+      margin-bottom: 20px;
+      max-width: 820px;
+    }
+
+    .china-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .china-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(246, 223, 173, 0.25);
+      border-radius: 16px;
+      padding: 18px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .china-card:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .china-card .ui-icon {
+      background: rgba(247, 223, 170, 0.16);
+      border-color: rgba(247, 223, 170, 0.4);
+      color: #f7dfaa;
+      margin-bottom: 10px;
+    }
+
+    .china-card h4 {
+      font-size: 1.02rem;
+      color: #f7dfaa;
+      margin-bottom: 6px;
+    }
+
+    .china-card p {
+      font-size: 0.88rem;
+      color: #eadfd0;
+      line-height: 1.48;
+    }
+
+    /* Calm */
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 10px;
+    }
+
+    /* Контакты */
+    .contacts-box {
+      max-width: 740px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--gold);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .contact-meta p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    /* FAQ */
+    .faq-box {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 20px;
+      transition: border-color 0.2s ease;
+    }
+
+    details[open] {
+      border-color: #d4b475;
+    }
+
+    summary {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--espresso);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-size: 1.4rem;
+      color: var(--gold-dark);
+      font-weight: 700;
+      line-height: 1;
+      transition: transform 0.25s ease;
+    }
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      animation: faqFadeIn 0.3s ease;
+    }
+
+    @keyframes faqFadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Form */
+    .form-box {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-top: 4px solid var(--espresso);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .form-box h2 {
+      font-size: clamp(1.5rem, 2.7vw, 1.95rem);
+      line-height: 1.2;
+      color: var(--espresso);
+      margin-bottom: 10px;
+    }
+
+    .form-box p {
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .field { margin-bottom: 14px; }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--espresso);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 2px solid #d8c8b2;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+      background: var(--bg);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #ffffff;
+    }
+
+    textarea { min-height: 78px; resize: vertical; }
+
+    .result-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--gold-soft);
+      border: 1px solid #e2c58b;
+      font-size: 0.86rem;
+    }
+
+    .result-box pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 10px;
+      margin: 8px 0 10px;
+      border: 1px solid #e6d6b5;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      background: var(--surface-warm);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal, .stagger-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .card:hover, .china-card:hover, .fact-box:hover, .btn:hover {
+        transform: none !important;
+      }
+      details p { animation: none !important; }
+    }
+
+    @media (max-width: 900px) {
+      .key-facts, .two-col-media, .china-pillars, .cards-2, .form-box {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+      .form-box, .media-box, .china-box, .contacts-box { padding: 16px; }
+      th, td { padding: 11px 10px; font-size: 0.86rem; }
+      .hero { padding: 44px 0 36px; min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="tooth-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9.5 6.5C7.2 6.5 5.5 8.5 5.5 11.4C5.5 14.8 7.5 17.5 8.6 21.8C9.2 24.2 9.8 26.5 11.5 26.5C13.1 26.5 13.7 23.2 14.5 20.6C14.8 19.6 15.2 19.1 16 19.1C16.8 19.1 17.2 19.6 17.5 20.6C18.3 23.2 18.9 26.5 20.5 26.5C22.2 26.5 22.8 24.2 23.4 21.8C24.5 17.5 26.5 14.8 26.5 11.4C26.5 8.5 24.8 6.5 22.5 6.5C20.3 6.5 18.4 7.7 16 7.7C13.6 7.7 11.7 6.5 9.5 6.5Z" fill="#f6dfad" stroke="#e4b456" stroke-width="1.4"/>
+            <path d="M10.5 10.5C9.4 11.3 9 12.6 9.2 14.2" stroke="#a87922" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>ChinaSmile</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#prices">Цены</a></li>
+        <li><a href="#sec-transfer">Трансфер</a></li>
+        <li><a href="#sec-before-after">До и после</a></li>
+        <li><a href="#sec-china">О Китае</a></li>
+        <li><a href="#sec-contacts">Контакты</a></li>
+        <li><a href="#form-block">Заявка</a></li>
+      </ul>
+      <a href="#form-block" class="btn btn-primary">Оставить заявку</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Первый экран с фоновым видео во весь экран -->
+    <section class="hero">
+      <video id="heroVideo" class="hero-bg-video" autoplay muted loop playsinline preload="metadata">
+        <source src="mainvideo.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-dim-overlay" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-tag">Государственная стоматология в г. Хэйхэ • Лаборатории г. Харбин</div>
+          <h1>Коронки и протезы в Китае <span>в 5 раз дешевле, чем в России</span> — за 3 дня</h1>
+          <p class="hero-lead">
+            Оплата переводом в рублях с карты любого банка РФ. Переводчик и представитель клиники рядом на каждом шагу.
+          </p>
+          <div class="hero-buttons">
+            <a href="#prices" class="btn btn-gold">Смотреть цены</a>
+            <a href="#sec-transfer" class="btn btn-secondary">Перейти к видео</a>
+          </div>
+          <div class="key-facts">
+            <div class="fact-box stagger-item" style="--stagger-delay: 0ms;">
+              <strong>В 5 раз ниже</strong>
+              <span>Цены на коронки</span>
+            </div>
+            <div class="fact-box stagger-item" style="--stagger-delay: 90ms;">
+              <strong>До 3 дней</strong>
+              <span>Обычно хватает 1 поездки</span>
+            </div>
+            <div class="fact-box stagger-item" style="--stagger-delay: 180ms;">
+              <strong>От 6 400 ₽</strong>
+              <span>Билеты до Благовещенска*</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. ЦЕНЫ -->
+    <section id="prices">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="step-label">Главное — стоимость</span>
+          <h2>Цены в 5 раз ниже, чем в России</h2>
+          <p>При протезировании лечение и удаление зубов — <span class="free-word">БЕСПЛАТНО</span>, платите только за коронки</p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr>
+                <th>Позиция</th>
+                <th>Детали</th>
+                <th>Цена</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Лечение и удаление зубов при протезировании</strong></td>
+                <td>Доплаты нет</td>
+                <td class="price-free">БЕСПЛАТНО</td>
+              </tr>
+              <tr>
+                <td><strong>3D-снимок в клинике</strong></td>
+                <td>По прилёту</td>
+                <td class="price-free">БЕСПЛАТНО</td>
+              </tr>
+              <tr>
+                <td><strong>Отель 4★ и шведский стол</strong></td>
+                <td>На время лечения</td>
+                <td class="price-free">БЕСПЛАТНО</td>
+              </tr>
+              <tr>
+                <td><strong>Металлокерамическая коронка</strong></td>
+                <td>Гарантия 6–10 лет</td>
+                <td class="price-num">от 1 800 до 4 500 ₽</td>
+              </tr>
+              <tr>
+                <td><strong>Коронка из диоксида циркония</strong></td>
+                <td>Японская / Vita / Lava (гарантия до 20 лет)</td>
+                <td class="price-num">от 7 000 до 11 500 ₽</td>
+              </tr>
+              <tr>
+                <td><strong>Виниры из диоксида циркония «Vita»</strong></td>
+                <td>Зона улыбки</td>
+                <td class="price-num">6 500 ₽</td>
+              </tr>
+              <tr>
+                <td><strong>Съёмные и бюгельные протезы</strong></td>
+                <td>Акрил, нейлон, полиуретан, замки</td>
+                <td class="price-num">от 7 450 до 42 000 ₽</td>
+              </tr>
+              <tr>
+                <td><strong>Имплантат (комплекс)</strong></td>
+                <td>Требует времени на приживление</td>
+                <td class="price-num">22 000 ₽</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ТРАНСФЕР -->
+    <section id="sec-transfer">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="step-label">Трансфер</span>
+          <h2>Вас встретят и довезут до клиники</h2>
+          <p>Не нужно разбираться в чужом городе одному — вас встретят и проводят</p>
+        </div>
+
+        <div class="media-box cn-corner reveal">
+          <div class="video-stage">
+            <video id="video-transfer" autoplay muted loop playsinline controls preload="metadata" poster="clinic-cabinet.jpeg">
+              <source src="Transfer.mp4" type="video/mp4" />
+            </video>
+            <div class="video-missing" data-for="video-transfer">
+              <strong>Файл Transfer.mp4 не найден в папке</strong>
+              <p>Положите <code>Transfer.mp4</code> рядом с <code>index.html</code>.</p>
+            </div>
+          </div>
+
+          <div class="caption-panel">
+            <div class="row-with-icon">
+              <span class="ui-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></svg>
+              </span>
+              <h3>Встреча и дорога</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ОТЕЛЬ 4★ -->
+    <section id="sec-hotel">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="step-label">Отель 4★</span>
+          <h2>Проживание и шведский стол на время лечения</h2>
+          <p>Размещение зависит от количества проживающих; в меню — супы, мясо, яичница, каши, салаты, овощи, нарезка, сыры и напитки</p>
+        </div>
+
+        <div class="media-box cn-corner reveal">
+          <div class="two-col-media">
+            <div>
+              <div class="video-stage">
+                <video id="hotelVideo" autoplay muted loop playsinline controls preload="metadata" poster="HotelPhoto1.jpg">
+                  <source id="hotelVideoSrc" src="Hotel1.mp4" type="video/mp4" />
+                </video>
+                <div class="video-missing" id="hotelMissing">
+                  <strong id="hotelMissingText">Файл Hotel1.mp4 не найден в папке</strong>
+                </div>
+              </div>
+
+              <div class="caption-panel">
+                <h3 id="hotelTitle">Отель 4★</h3>
+              </div>
+
+              <div class="pager-row">
+                <button type="button" id="hotelPrev" class="btn btn-secondary">← Назад</button>
+                <button type="button" id="hotelNext" class="btn btn-gold">Вперёд →</button>
+              </div>
+            </div>
+
+            <aside class="photo-side">
+              <img src="HotelPhoto1.jpg" alt="Фото гостиницы отеля 4 звезды" />
+              <h4>Здание отеля 4★</h4>
+              <p>Фото гостиницы, где размещаются гости на время протезирования.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. КЛИНИКА СНАРУЖИ И ВНУТРИ -->
+    <section id="sec-clinic">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="step-label">Клиника</span>
+          <h2>Снаружи и внутри клиники</h2>
+          <p>Государственная клиника в г. Хэйхэ со всеми лицензиями; коронки делают в лабораториях г. Харбин</p>
+        </div>
+
+        <div class="media-box cn-corner reveal">
+          <div class="video-stage">
+            <video id="clinicTourVideo" autoplay muted loop playsinline controls preload="metadata" poster="clinic-cabinet.jpeg">
+              <source id="clinicTourSrc" src="clinicoutside.mp4" type="video/mp4" />
+            </video>
+            <div class="video-missing" id="clinicMissing">
+              <strong id="clinicMissingText">Файл clinicoutside.mp4 не найден в папке</strong>
+            </div>
+          </div>
+
+          <div class="caption-panel">
+            <h3 id="clinicTourTitle">Клиника снаружи</h3>
+          </div>
+
+          <div class="pager-row">
+            <button type="button" id="clinicPrev" class="btn btn-secondary">← Назад</button>
+            <button type="button" id="clinicNext" class="btn btn-gold">Вперёд →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. КАБИНЕТ ВРАЧА -->
+    <section id="sec-cabinet">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="step-label">Кабинет</span>
+          <h2>Приём и осмотр в кабинете</h2>
+          <p>3D-снимок в клинике по прилёту — <span class="free-word">БЕСПЛАТНО</span></p>
+        </div>
+
+        <div class="media-box cn-corner reveal">
+          <div class="two-col-media">
+            <div>
+              <div class="video-stage">
+                <video id="video-cabinet" autoplay muted loop playsinline controls preload="metadata" poster="cabinetphoto.jpg">
+                  <source src="cabinetvideo.mp4" type="video/mp4" />
+                </video>
+                <div class="video-missing" data-for="video-cabinet">
+                  <strong>Файл cabinetvideo.mp4 не найден в папке</strong>
+                </div>
+              </div>
+
+              <div class="caption-panel">
+                <h3>Видео из кабинета</h3>
+                <p>Осмотр, консультация с переводчиком и подготовка к протезированию.</p>
+              </div>
+            </div>
+
+            <aside class="photo-side">
+              <img src="cabinetphoto.jpg" alt="Фото стоматологического кабинета" />
+              <h4>Фото кабинета</h4>
+              <p>Рабочее место врача и оборудование для приёма.</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ПРИМЕРЫ ДО И ПОСЛЕ -->
+    <section id="sec-before-after">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="step-label">До и после</span>
+          <h2>Примеры работ</h2>
+          <p>Листайте примеры «Назад / Вперёд»</p>
+        </div>
+
+        <div class="media-box ba-compact-box cn-corner reveal">
+          <div class="ba-photo-frame">
+            <img id="baImg" src="example1.jpg" alt="Пример до и после 1" />
+            <div class="ba-missing" id="baMissing">
+              <strong id="baMissingText">Файл example1.jpg не найден в папке</strong>
+            </div>
+          </div>
+
+          <div class="caption-panel">
+            <h3 id="baTitle">Пример №1</h3>
+          </div>
+
+          <div class="pager-row">
+            <button type="button" id="baPrev" class="btn btn-secondary">← Назад</button>
+            <button type="button" id="baNext" class="btn btn-gold">Вперёд →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ВКЛАДКА / РАЗДЕЛ О КИТАЕ -->
+    <section id="sec-china">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="step-label">О Китае</span>
+          <h2>Поездка, в которой забота о зубах сочетается с отдыхом</h2>
+          <p>Новая страна, живая культура и разумная медицина без лишних переплат</p>
+        </div>
+
+        <div class="china-box cn-corner reveal">
+          <h3>Когда лечение ощущается как смена обстановки и спокойное путешествие</h3>
+          <p class="lead-quote">
+            У многих поездка на лечение ассоциируется с напряжением и лишними тратами. В Китае всё иначе: страна с богатой культурой и доступной медициной позволяет за несколько дней обновить улыбку и одновременно побывать в другом мире — увидеть местный быт, погулять, отдохнуть от привычной рутины и вернуться домой с лёгкостью.
+          </p>
+
+          <div class="china-pillars">
+            <div class="china-card stagger-item" style="--stagger-delay: 0ms;">
+              <span class="ui-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a14.5 14.5 0 0 1 0 18 14.5 14.5 0 0 1 0-18z"/></svg>
+              </span>
+              <h4>Знакомство с Китаем</h4>
+              <p>На время пребывания вы оказываетесь в другой стране с самобытной культурой и доброжелательными людьми — без языкового барьера благодаря переводчику.</p>
+            </div>
+
+            <div class="china-card stagger-item" style="--stagger-delay: 100ms;">
+              <span class="ui-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14l-2 6H7L5 8z"/></svg>
+              </span>
+              <h4>Не только клиника, но и отдых</h4>
+              <p>Короткие сроки (до 3 дней, в отдельных случаях до 5 дней) не выбивают из жизни: между приёмами можно спокойно выдохнуть и сменить картинку перед глазами.</p>
+            </div>
+
+            <div class="china-card stagger-item" style="--stagger-delay: 200ms;">
+              <span class="ui-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 16.5 12 21 12 21z"/></svg>
+              </span>
+              <h4>Почему выбирают нас</h4>
+              <p>Государственная клиника в г. Хэйхэ, лаборатории г. Харбин, цены в 5 раз ниже российских и бережное сопровождение на каждом шагу.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Спокойствие и оплата с иконками -->
+    <section id="calm">
+      <div class="container">
+        <div class="cards-2">
+          <div class="card stagger-item" style="--stagger-delay: 0ms;">
+            <div class="row-with-icon">
+              <span class="ui-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <h3>Не бойтесь ехать в одиночку</h3>
+            </div>
+            <p>В Китае чудесные люди, очень интересная культура и поддержка на каждом шагу: вас встретят, заселят, и вы не останетесь одни.</p>
+          </div>
+          <div class="card stagger-item" style="--stagger-delay: 110ms;">
+            <div class="row-with-icon">
+              <span class="ui-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="17" cy="15" r="1.5"/></svg>
+              </span>
+              <h3>Оплата в рублях без хлопот</h3>
+            </div>
+            <p>Переводом в приложении любого банка РФ в рублях, наличными рублями, юанями КНР или в иностранной валюте.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Вкладка / раздел Контакты -->
+    <section id="sec-contacts">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="step-label">Контакты</span>
+          <h2>Связь с нами</h2>
+        </div>
+
+        <div class="contacts-box cn-corner reveal">
+          <div class="row-with-icon contact-meta">
+            <span class="ui-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M21 3L3 10.5l6.5 2.5L12 20l2.5-4.5L21 3z"/><path d="M9.5 13L18 5.5"/></svg>
+            </span>
+            <div>
+              <h3>Telegram-канал ChinaSmile</h3>
+              <p>@chinasmilee</p>
+            </div>
+          </div>
+
+          <a href="https://t.me/chinasmilee" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+            Открыть Telegram
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Частые вопросы -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Частые вопросы</h2>
+        </div>
+
+        <div class="faq-box reveal">
+          <details>
+            <summary>Сколько дней занимает протезирование?</summary>
+            <p>До 3 дней с момента приезда в клинику (в некоторых случаях до 5 дней). Для коронок и протезов обычно хватает одной поездки.</p>
+          </details>
+          <details>
+            <summary>Нужно ли делать 3D-снимок заранее дома?</summary>
+            <p>Можно отправить фото зубов или сделать 3D-снимок дома для предварительного расчёта, а в клинике в г. Хэйхэ 3D-снимок сделают <span class="free-word">БЕСПЛАТНО</span>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Форма заявки -->
+    <section id="form-block">
+      <div class="container">
+        <div class="form-box reveal">
+          <div>
+            <div class="hero-tag" style="margin-bottom: 10px;">Расчёт стоимости</div>
+            <h2>Оставьте заявку</h2>
+            <p>Напишите имя и контакт — подскажем по стоимости коронок, срокам и поездке.</p>
+            <div class="row-with-icon" style="margin-top: 14px;">
+              <span class="ui-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span style="font-size: 0.9rem; color: var(--muted);">Ответим спокойно и по делу</span>
+            </div>
+          </div>
+
+          <div>
+            <form id="chinaSmileForm">
+              <div class="field">
+                <label for="name">Ваше имя</label>
+                <input type="text" id="name" name="name" placeholder="Например, Галина Ивановна" required />
+              </div>
+
+              <div class="field">
+                <label for="contact">Телефон, WhatsApp или Telegram</label>
+                <input type="text" id="contact" name="contact" placeholder="+7 900 000-00-00" required />
+              </div>
+
+              <div class="field">
+                <label for="service">Что интересует</label>
+                <select id="service" name="service">
+                  <option value="Коронки за 3 дня (лечение и удаление БЕСПЛАТНО)">Коронки за 3 дня (лечение и удаление БЕСПЛАТНО)</option>
+                  <option value="Съёмные или бюгельные протезы">Съёмные или бюгельные протезы</option>
+                  <option value="Расчёт по фото или 3D-снимку">Расчёт по фото или 3D-снимку</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="comment">Комментарий (по желанию)</label>
+                <textarea id="comment" name="comment" placeholder="Сколько нужно коронок, едете один или нет"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Сформировать заявку
+              </button>
+            </form>
+
+            <div id="resultBox" class="result-box">
+              <strong>Заявка готова!</strong>
+              <p style="margin-top: 4px;">Впишите ник в <code>TELEGRAM_USERNAME</code> в коде или скопируйте текст:</p>
+              <pre id="заявкаText"></pre>
+              <button type="button" id="copyBtn" class="btn btn-secondary" style="min-height: 44px; padding: 8px 14px; font-size: 0.88rem;">
+                Скопировать текст
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div><strong>ChinaSmile</strong> • г. Хэйхэ • Лаборатории г. Харбин</div>
+      <div>Государственная стоматология. Все лицензии.</div>
+    </div>
+  </footer>
+
+  <script>
+    function ensureAutoplay(videoEl) {
+      if (!videoEl) return;
+      videoEl.muted = true;
+      videoEl.loop = true;
+      videoEl.playsInline = true;
+
+      const playNow = () => {
+        videoEl.muted = true;
+        const p = videoEl.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {});
+        }
+      };
+
+      if (videoEl.readyState >= 2) {
+        playNow();
+      } else {
+        videoEl.addEventListener("canplay", playNow, { once: true });
+      }
+    }
+
+    // Автовоспроизведение фонового видео на титульном экране
+    (function setupHeroVideo() {
+      const heroVideo = document.getElementById("heroVideo");
+      const heroSource = heroVideo ? heroVideo.querySelector("source") : null;
+      if (!heroVideo || !heroSource) return;
+
+      heroSource.addEventListener("error", () => {
+        heroVideo.style.display = "none";
+      });
+
+      ensureAutoplay(heroVideo);
+    })();
+
+    // Плавное появление элементов при пролистывании
+    (function setupScrollAnimations() {
+      const targets = document.querySelectorAll(".reveal, .stagger-item");
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (prefersReduced || !("IntersectionObserver" in window)) {
+        targets.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      );
+
+      targets.forEach((el) => observer.observe(el));
+    })();
+
+    function attachSingleVideoCheck(videoId) {
+      const videoEl = document.getElementById(videoId);
+      const sourceEl = videoEl ? videoEl.querySelector("source") : null;
+      const missingEl = document.querySelector(`.video-missing[data-for="${videoId}"]`);
+      if (!videoEl || !sourceEl || !missingEl) return;
+
+      sourceEl.addEventListener("error", () => {
+        videoEl.style.display = "none";
+        missingEl.style.display = "block";
+      });
+
+      ensureAutoplay(videoEl);
+    }
+    attachSingleVideoCheck("video-transfer");
+    attachSingleVideoCheck("video-cabinet");
+
+    // Отель 4★
+    const HOTEL_CLIPS = [
+      { file: "Hotel1.mp4", title: "Отель 4★" },
+      { file: "Hotel2.mp4", title: "Отель 4★" },
+      { file: "Hotel3.mp4", title: "Отель 4★" }
+    ];
+    let hotelIdx = 0;
+    const hotelVideo = document.getElementById("hotelVideo");
+    const hotelVideoSrc = document.getElementById("hotelVideoSrc");
+    const hotelMissing = document.getElementById("hotelMissing");
+    const hotelMissingText = document.getElementById("hotelMissingText");
+    const hotelTitle = document.getElementById("hotelTitle");
+
+    function renderHotel(idx) {
+      hotelIdx = (idx + HOTEL_CLIPS.length) % HOTEL_CLIPS.length;
+      const item = HOTEL_CLIPS[hotelIdx];
+      hotelTitle.textContent = item.title;
+      hotelMissingText.textContent = `Файл ${item.file} не найден в папке.`;
+      hotelMissing.style.display = "none";
+      hotelVideo.style.display = "block";
+      hotelVideoSrc.src = item.file;
+      hotelVideo.load();
+      ensureAutoplay(hotelVideo);
+    }
+
+    document.getElementById("hotelPrev").addEventListener("click", () => renderHotel(hotelIdx - 1));
+    document.getElementById("hotelNext").addEventListener("click", () => renderHotel(hotelIdx + 1));
+    hotelVideoSrc.addEventListener("error", () => {
+      hotelVideo.style.display = "none";
+      hotelMissing.style.display = "block";
+    });
+    renderHotel(0);
+
+    // Клиника снаружи и внутри
+    const CLINIC_CLIPS = [
+      { file: "clinicoutside.mp4", title: "Клиника снаружи" },
+      { file: "inside1.mp4", title: "Внутри клиники" },
+      { file: "inseide2.mp4", title: "Внутри клиники" }
+    ];
+    let clinicIdx = 0;
+    const clinicTourVideo = document.getElementById("clinicTourVideo");
+    const clinicTourSrc = document.getElementById("clinicTourSrc");
+    const clinicMissing = document.getElementById("clinicMissing");
+    const clinicMissingText = document.getElementById("clinicMissingText");
+    const clinicTourTitle = document.getElementById("clinicTourTitle");
+
+    function renderClinic(idx) {
+      clinicIdx = (idx + CLINIC_CLIPS.length) % CLINIC_CLIPS.length;
+      const item = CLINIC_CLIPS[clinicIdx];
+      clinicTourTitle.textContent = item.title;
+      clinicMissingText.textContent = `Файл ${item.file} не найден в папке.`;
+      clinicMissing.style.display = "none";
+      clinicTourVideo.style.display = "block";
+      clinicTourSrc.src = item.file;
+      clinicTourVideo.load();
+      ensureAutoplay(clinicTourVideo);
+    }
+
+    document.getElementById("clinicPrev").addEventListener("click", () => renderClinic(clinicIdx - 1));
+    document.getElementById("clinicNext").addEventListener("click", () => renderClinic(clinicIdx + 1));
+    clinicTourSrc.addEventListener("error", () => {
+      clinicTourVideo.style.display = "none";
+      clinicMissing.style.display = "block";
+    });
+    renderClinic(0);
+
+    // Примеры «До и после» (example1.jpg – example6.jpg)
+    const BA_ITEMS = [
+      { file: "example1.jpg", title: "Пример №1" },
+      { file: "example2.jpg", title: "Пример №2" },
+      { file: "example3.jpg", title: "Пример №3" },
+      { file: "example4.jpg", title: "Пример №4" },
+      { file: "example5.jpg", title: "Пример №5" },
+      { file: "example6.jpg", title: "Пример №6" }
+    ];
+    let baIdx = 0;
+    const baImg = document.getElementById("baImg");
+    const baMissing = document.getElementById("baMissing");
+    const baMissingText = document.getElementById("baMissingText");
+    const baTitle = document.getElementById("baTitle");
+
+    function renderBa(idx) {
+      baIdx = (idx + BA_ITEMS.length) % BA_ITEMS.length;
+      const item = BA_ITEMS[baIdx];
+      baTitle.textContent = item.title;
+      baMissingText.textContent = `Файл ${item.file} не найден в папке.`;
+      baMissing.style.display = "none";
+      baImg.style.display = "block";
+      baImg.alt = item.title;
+      baImg.src = item.file;
+    }
+
+    document.getElementById("baPrev").addEventListener("click", () => renderBa(baIdx - 1));
+    document.getElementById("baNext").addEventListener("click", () => renderBa(baIdx + 1));
+    baImg.addEventListener("error", () => {
+      baImg.style.display = "none";
+      baMissing.style.display = "block";
+    });
+    renderBa(0);
+
+    // Ник Telegram без @
+    const TELEGRAM_USERNAME = "chinasmilee";
+
+    const form = document.getElementById("chinaSmileForm");
+    const resultBox = document.getElementById("resultBox");
+    const заявкуTextEl = document.getElementById("заявкаText");
+    const copyBtn = document.getElementById("copyBtn");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const contact = document.getElementById("contact").value.trim();
+      const service = document.getElementById("service").value;
+      const comment = document.getElementById("comment").value.trim();
+
+      const message = [
+        "Заявка в ChinaSmile (г. Хэйхэ):",
+        `Имя: ${name}`,
+        `Контакт: ${contact}`,
+        `Запрос: ${service}`,
+        `Комментарий: ${comment || "не указан"}`
+      ].join("\n");
+
+      const cleanUsername = TELEGRAM_USERNAME.replace(/^@/, "").trim();
+
+      if (cleanUsername) {
+        const tgUrl = `https://t.me/${encodeURIComponent(cleanUsername)}?text=${encodeURIComponent(message)}`;
+        window.open(tgUrl, "_blank", "noopener,noreferrer");
+      }
+
+      заявкаTextEl.textContent = message;
+      resultBox.style.display = "block";
+      copyBtn.textContent = "Скопировать текст";
+    });
+
+    copyBtn.addEventListener("click", function () {
+      const textToCopy = заявкуTextEl.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          copyBtn.textContent = "Скопировано ✓";
+        }).catch(() => {
+          copyBtn.textContent = "Выделите текст выше и скопируйте";
+        });
+      }
+    });
+  </script>
+</body>
+</html>
