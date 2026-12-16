@@ -33,6 +33,7 @@
       font-size: 1rem;
       line-height: 1.62;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     .container { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
@@ -241,7 +242,7 @@
       display: flex;
       align-items: center;
       padding: 56px 0 48px;
-      background: #241811;
+      background: radial-gradient(circle at 75% 25%, #5c3f1c 0%, #2b1e16 58%, #1d140e 100%);
     }
 
     .hero-bg-video {
@@ -261,8 +262,8 @@
       pointer-events: none;
       background: linear-gradient(
         180deg,
-        rgba(28, 19, 13, 0.68) 0%,
-        rgba(36, 24, 17, 0.78) 55%,
+        rgba(28, 19, 13, 0.62) 0%,
+        rgba(36, 24, 17, 0.72) 55%,
         rgba(251, 247, 240, 0.96) 100%
       );
     }
@@ -426,14 +427,12 @@
       font-weight: 800;
       font-size: 1.06rem;
       color: var(--espresso);
-      white-space: nowrap;
     }
 
     .price-free {
       font-weight: 800;
       font-size: 1.06rem;
       color: var(--gold-dark);
-      white-space: nowrap;
     }
 
     /* Media Blocks */
@@ -731,84 +730,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Form */
-    .form-box {
-      background: var(--surface);
-      border: 2px solid var(--line);
-      border-top: 4px solid var(--espresso);
-      border-radius: 24px;
-      padding: 32px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .form-box h2 {
-      font-size: clamp(1.5rem, 2.7vw, 1.95rem);
-      line-height: 1.2;
-      color: var(--espresso);
-      margin-bottom: 10px;
-    }
-
-    .form-box p {
-      color: var(--muted);
-      margin-bottom: 12px;
-      font-size: 0.92rem;
-    }
-
-    .field { margin-bottom: 14px; }
-
-    label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.88rem;
-      color: var(--espresso);
-      margin-bottom: 5px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      min-height: 48px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 2px solid #d8c8b2;
-      font-family: inherit;
-      font-size: 0.94rem;
-      color: var(--ink);
-      background: var(--bg);
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--gold);
-      background: #ffffff;
-    }
-
-    textarea { min-height: 78px; resize: vertical; }
-
-    .result-box {
-      display: none;
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 14px;
-      background: var(--gold-soft);
-      border: 1px solid #e2c58b;
-      font-size: 0.86rem;
-    }
-
-    .result-box pre {
-      white-space: pre-wrap;
-      font-family: inherit;
-      background: #ffffff;
-      padding: 10px;
-      border-radius: 10px;
-      margin: 8px 0 10px;
-      border: 1px solid #e6d6b5;
-    }
-
     footer {
       border-top: 1px solid var(--line);
       padding: 24px 0;
@@ -838,14 +759,70 @@
       details p { animation: none !important; }
     }
 
+    /* Планшеты и небольшие экраны */
     @media (max-width: 900px) {
-      .key-facts, .two-col-media, .china-pillars, .cards-2, .form-box {
+      .hero-grid, .key-facts, .two-col-media, .china-pillars, .cards-2 {
         grid-template-columns: 1fr;
       }
       .nav-links { display: none; }
-      .form-box, .media-box, .china-box, .contacts-box { padding: 16px; }
-      th, td { padding: 11px 10px; font-size: 0.86rem; }
+      .media-box, .china-box, .contacts-box { padding: 18px; }
       .hero { padding: 44px 0 36px; min-height: auto; }
+    }
+
+    /* Телефоны: карточки для цен вместо сжатой таблицы */
+    @media (max-width: 768px) {
+      html { font-size: 17px; }
+      .container { padding: 0 16px; }
+      .nav .btn { min-height: 46px; padding: 10px 16px; font-size: 0.88rem; }
+      .btn { width: 100%; }
+      .hero-buttons { flex-direction: column; }
+
+      .table-wrap {
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+      }
+
+      table, thead, tbody, th, tr, td {
+        display: block;
+        width: 100%;
+      }
+
+      thead { display: none; }
+
+      tbody tr {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--gold);
+        border-radius: 16px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+        box-shadow: var(--shadow);
+      }
+
+      tbody tr:last-child { margin-bottom: 0; }
+
+      td {
+        padding: 6px 0;
+        border-bottom: none;
+        font-size: 0.94rem;
+        line-height: 1.45;
+      }
+
+      td[data-label]::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      td.price-cell {
+        padding-top: 8px;
+        margin-top: 4px;
+        border-top: 1px dashed var(--line);
+      }
     }
   </style>
 </head>
@@ -868,9 +845,8 @@
         <li><a href="#sec-before-after">До и после</a></li>
         <li><a href="#sec-china">О Китае</a></li>
         <li><a href="#sec-contacts">Контакты</a></li>
-        <li><a href="#form-block">Заявка</a></li>
       </ul>
-      <a href="#form-block" class="btn btn-primary">Оставить заявку</a>
+      <a href="https://t.me/chinasmilee" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Написать в Telegram</a>
     </div>
   </header>
 
@@ -891,7 +867,7 @@
           </p>
           <div class="hero-buttons">
             <a href="#prices" class="btn btn-gold">Смотреть цены</a>
-            <a href="#sec-transfer" class="btn btn-secondary">Перейти к видео</a>
+            <a href="https://t.me/chinasmilee" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Telegram @chinasmilee</a>
           </div>
           <div class="key-facts">
             <div class="fact-box stagger-item" style="--stagger-delay: 0ms;">
@@ -931,44 +907,44 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Лечение и удаление зубов при протезировании</strong></td>
-                <td>Доплаты нет</td>
-                <td class="price-free">БЕСПЛАТНО</td>
+                <td data-label="Позиция"><strong>Лечение и удаление зубов при протезировании</strong></td>
+                <td data-label="Детали">Доплаты нет</td>
+                <td data-label="Цена" class="price-free price-cell">БЕСПЛАТНО</td>
               </tr>
               <tr>
-                <td><strong>3D-снимок в клинике</strong></td>
-                <td>По прилёту</td>
-                <td class="price-free">БЕСПЛАТНО</td>
+                <td data-label="Позиция"><strong>3D-снимок в клинике</strong></td>
+                <td data-label="Детали">По прилёту</td>
+                <td data-label="Цена" class="price-free price-cell">БЕСПЛАТНО</td>
               </tr>
               <tr>
-                <td><strong>Отель 4★ и шведский стол</strong></td>
-                <td>На время лечения</td>
-                <td class="price-free">БЕСПЛАТНО</td>
+                <td data-label="Позиция"><strong>Отель 4★ и шведский стол</strong></td>
+                <td data-label="Детали">На время лечения</td>
+                <td data-label="Цена" class="price-free price-cell">БЕСПЛАТНО</td>
               </tr>
               <tr>
-                <td><strong>Металлокерамическая коронка</strong></td>
-                <td>Гарантия 6–10 лет</td>
-                <td class="price-num">от 1 800 до 4 500 ₽</td>
+                <td data-label="Позиция"><strong>Металлокерамическая коронка</strong></td>
+                <td data-label="Детали">Гарантия 6–10 лет</td>
+                <td data-label="Цена" class="price-num price-cell">от 1 800 до 4 500 ₽</td>
               </tr>
               <tr>
-                <td><strong>Коронка из диоксида циркония</strong></td>
-                <td>Японская / Vita / Lava (гарантия до 20 лет)</td>
-                <td class="price-num">от 7 000 до 11 500 ₽</td>
+                <td data-label="Позиция"><strong>Коронка из диоксида циркония</strong></td>
+                <td data-label="Детали">Японская / Vita / Lava (гарантия до 20 лет)</td>
+                <td data-label="Цена" class="price-num price-cell">от 7 000 до 11 500 ₽</td>
               </tr>
               <tr>
-                <td><strong>Виниры из диоксида циркония «Vita»</strong></td>
-                <td>Зона улыбки</td>
-                <td class="price-num">6 500 ₽</td>
+                <td data-label="Позиция"><strong>Виниры из диоксида циркония «Vita»</strong></td>
+                <td data-label="Детали">Зона улыбки</td>
+                <td data-label="Цена" class="price-num price-cell">6 500 ₽</td>
               </tr>
               <tr>
-                <td><strong>Съёмные и бюгельные протезы</strong></td>
-                <td>Акрил, нейлон, полиуретан, замки</td>
-                <td class="price-num">от 7 450 до 42 000 ₽</td>
+                <td data-label="Позиция"><strong>Съёмные и бюгельные протезы</strong></td>
+                <td data-label="Детали">Акрил, нейлон, полиуретан, замки</td>
+                <td data-label="Цена" class="price-num price-cell">от 7 450 до 42 000 ₽</td>
               </tr>
               <tr>
-                <td><strong>Имплантат (комплекс)</strong></td>
-                <td>Требует времени на приживление</td>
-                <td class="price-num">22 000 ₽</td>
+                <td data-label="Позиция"><strong>Имплантат (комплекс)</strong></td>
+                <td data-label="Детали">Требует времени на приживление</td>
+                <td data-label="Цена" class="price-num price-cell">22 000 ₽</td>
               </tr>
             </tbody>
           </table>
@@ -1146,7 +1122,7 @@
       </div>
     </section>
 
-    <!-- 7. ВКЛАДКА / РАЗДЕЛ О КИТАЕ -->
+    <!-- 7. РАЗДЕЛ О КИТАЕ -->
     <section id="sec-china">
       <div class="container">
         <div class="section-head reveal">
@@ -1216,7 +1192,7 @@
       </div>
     </section>
 
-    <!-- Вкладка / раздел Контакты -->
+    <!-- Контакты -->
     <section id="sec-contacts">
       <div class="container">
         <div class="section-head reveal">
@@ -1231,7 +1207,7 @@
             </span>
             <div>
               <h3>Telegram-канал ChinaSmile</h3>
-              <p>@chinasmilee</p>
+              <p>@chinasmilee — пишите сюда по ценам, срокам и поездке</p>
             </div>
           </div>
 
@@ -1258,66 +1234,6 @@
             <summary>Нужно ли делать 3D-снимок заранее дома?</summary>
             <p>Можно отправить фото зубов или сделать 3D-снимок дома для предварительного расчёта, а в клинике в г. Хэйхэ 3D-снимок сделают <span class="free-word">БЕСПЛАТНО</span>.</p>
           </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- Форма заявки -->
-    <section id="form-block">
-      <div class="container">
-        <div class="form-box reveal">
-          <div>
-            <div class="hero-tag" style="margin-bottom: 10px;">Расчёт стоимости</div>
-            <h2>Оставьте заявку</h2>
-            <p>Напишите имя и контакт — подскажем по стоимости коронок, срокам и поездке.</p>
-            <div class="row-with-icon" style="margin-top: 14px;">
-              <span class="ui-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </span>
-              <span style="font-size: 0.9rem; color: var(--muted);">Ответим спокойно и по делу</span>
-            </div>
-          </div>
-
-          <div>
-            <form id="chinaSmileForm">
-              <div class="field">
-                <label for="name">Ваше имя</label>
-                <input type="text" id="name" name="name" placeholder="Например, Галина Ивановна" required />
-              </div>
-
-              <div class="field">
-                <label for="contact">Телефон, WhatsApp или Telegram</label>
-                <input type="text" id="contact" name="contact" placeholder="+7 900 000-00-00" required />
-              </div>
-
-              <div class="field">
-                <label for="service">Что интересует</label>
-                <select id="service" name="service">
-                  <option value="Коронки за 3 дня (лечение и удаление БЕСПЛАТНО)">Коронки за 3 дня (лечение и удаление БЕСПЛАТНО)</option>
-                  <option value="Съёмные или бюгельные протезы">Съёмные или бюгельные протезы</option>
-                  <option value="Расчёт по фото или 3D-снимку">Расчёт по фото или 3D-снимку</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="comment">Комментарий (по желанию)</label>
-                <textarea id="comment" name="comment" placeholder="Сколько нужно коронок, едете один или нет"></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary" style="width: 100%;">
-                Сформировать заявку
-              </button>
-            </form>
-
-            <div id="resultBox" class="result-box">
-              <strong>Заявка готова!</strong>
-              <p style="margin-top: 4px;">Впишите ник в <code>TELEGRAM_USERNAME</code> в коде или скопируйте текст:</p>
-              <pre id="заявкаText"></pre>
-              <button type="button" id="copyBtn" class="btn btn-secondary" style="min-height: 44px; padding: 8px 14px; font-size: 0.88rem;">
-                Скопировать текст
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -1505,53 +1421,6 @@
       baMissing.style.display = "block";
     });
     renderBa(0);
-
-    // Ник Telegram без @
-    const TELEGRAM_USERNAME = "chinasmilee";
-
-    const form = document.getElementById("chinaSmileForm");
-    const resultBox = document.getElementById("resultBox");
-    const заявкуTextEl = document.getElementById("заявкаText");
-    const copyBtn = document.getElementById("copyBtn");
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      const name = document.getElementById("name").value.trim();
-      const contact = document.getElementById("contact").value.trim();
-      const service = document.getElementById("service").value;
-      const comment = document.getElementById("comment").value.trim();
-
-      const message = [
-        "Заявка в ChinaSmile (г. Хэйхэ):",
-        `Имя: ${name}`,
-        `Контакт: ${contact}`,
-        `Запрос: ${service}`,
-        `Комментарий: ${comment || "не указан"}`
-      ].join("\n");
-
-      const cleanUsername = TELEGRAM_USERNAME.replace(/^@/, "").trim();
-
-      if (cleanUsername) {
-        const tgUrl = `https://t.me/${encodeURIComponent(cleanUsername)}?text=${encodeURIComponent(message)}`;
-        window.open(tgUrl, "_blank", "noopener,noreferrer");
-      }
-
-      заявкаTextEl.textContent = message;
-      resultBox.style.display = "block";
-      copyBtn.textContent = "Скопировать текст";
-    });
-
-    copyBtn.addEventListener("click", function () {
-      const textToCopy = заявкуTextEl.textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(textToCopy).then(() => {
-          copyBtn.textContent = "Скопировано ✓";
-        }).catch(() => {
-          copyBtn.textContent = "Выделите текст выше и скопируйте";
-        });
-      }
-    });
   </script>
 </body>
 </html>
